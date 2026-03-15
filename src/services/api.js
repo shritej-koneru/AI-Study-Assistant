@@ -39,6 +39,14 @@ async function realApiCall(endpoint, method = 'GET', body = null) {
   const data     = await response.json();
 
   if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+
+  // Accept both backend styles:
+  // 1) direct payload: { answer: '...' }
+  // 2) envelope payload: { success: true, data: {...} }
+  if (data && typeof data === 'object' && 'success' in data && 'data' in data) {
+    return data;
+  }
+
   return { success: true, data };
 }
 

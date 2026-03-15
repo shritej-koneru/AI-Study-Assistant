@@ -1,0 +1,23 @@
+class AppError extends Error {
+  constructor(message, statusCode = 400) {
+    super(message);
+    this.statusCode = statusCode;
+    this.name = 'AppError';
+  }
+}
+
+function errorMiddleware(err, _req, res, _next) {
+  const status = err.statusCode || 500;
+  const message = err.message || 'Internal server error';
+
+  if (status >= 500) {
+    console.error('[server:error]', err);
+  }
+
+  return res.status(status).json({ error: message });
+}
+
+module.exports = {
+  AppError,
+  errorMiddleware,
+};

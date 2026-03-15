@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "start:backend": "npm --prefix backend run dev",
+    "start:backend:prod": "npm --prefix backend run start",
     "build": "react-scripts build",
     "test": "react-scripts test"
   },
